@@ -102,14 +102,10 @@ export class TemplateManager {
                         .replaceAll("\n\n", "\n")
                         .replaceAll("\t\t", "\t");
 
-                    let tmpHtmlContent = htmlTplContent
-                        .replace(/{{(.*?)}}/gm, "")
-                        .split("script")
-                        .join("scriptblapy")
-                        .split("img")
-                        .join("imgblapy");
+                    const tempDiv = document.createElement("div")
+                    tempDiv.innerHTML = htmlTplContent.trim()
 
-                    if (tmpHtmlContent.tagName !== "xmp") {
+                    if(!tempDiv.firstElementChild || tempDiv.firstElementChild.tagName.toLowerCase() !== "xmp") {
                         htmlTplContent =
                             '<xmp style="display:none" data-blapy-container-tpl="true">' +
                             htmlTplContent +
